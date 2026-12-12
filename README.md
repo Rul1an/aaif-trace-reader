@@ -30,3 +30,14 @@ run the complete local suite with `python3 -m unittest discover -s tests -v`.
 `--basis PATH/basis.json` enables the explicit scope gate; omitted, the CLI keeps
 legacy contract-only operation. An out-of-scope case exits 4, not success.
 The existing fetch script remains pinned to the historical afc26fdd kit.
+
+For full test discovery, fetch all four historical inputs from their own trees.
+The first command also checks the original kit against inputs.sha256.
+
+```sh
+scripts/fetch_kit.sh
+scripts/fetch_kit_at.sh 4a028675ef9b5727e614762df305f5f037b04b98
+scripts/fetch_kit_at.sh 8fa732e3ec597e04a8b667c3669d3ac537e3e98a
+scripts/fetch_kit_at.sh b6587950986eb4ec501e080cc9730fd21dcb69fa
+python3 -m unittest discover -s tests -v
+```
